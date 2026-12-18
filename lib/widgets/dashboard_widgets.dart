@@ -1083,39 +1083,6 @@ class TopPerformingWidget extends StatelessWidget {
       ),
     );
   }
-
-  Widget _buildPerformingItem(String rank, String name, String revenue, String orders, IconData icon, Color color) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8),
-      child: Row(
-        children: [
-          Text(rank, style: const TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF64748B))),
-          const SizedBox(width: 12),
-          CircleAvatar(
-            radius: 16,
-            backgroundColor: color.withValues(alpha: 0.1),
-            child: Icon(icon, size: 16, color: color),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(name, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13, color: Color(0xFF1E293B))),
-              ],
-            ),
-          ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              Text(revenue, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: Color(0xFF1E293B))),
-              Text(orders, style: const TextStyle(fontSize: 11, color: Color(0xFF64748B))),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
 }
 
 class RecentFeedbackWidget extends StatelessWidget {
@@ -1149,41 +1116,6 @@ class RecentFeedbackWidget extends StatelessWidget {
             padding: EdgeInsets.symmetric(vertical: 24.0),
             child: Center(
               child: Text('No recent feedback.', style: TextStyle(color: Colors.grey)),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildFeedbackItem(String name, String comment, int rating, String time) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const CircleAvatar(radius: 16, backgroundColor: Color(0xFFE2E8F0), child: Icon(Icons.person, size: 16, color: Colors.grey)),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(name, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13, color: Color(0xFF1E293B))),
-                    Row(
-                      children: List.generate(5, (index) => Icon(
-                        index < rating ? Icons.star : Icons.star_border,
-                        size: 12,
-                        color: Colors.amber,
-                      )),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 4),
-                Text(comment, style: const TextStyle(fontSize: 12, color: Color(0xFF64748B))),
-              ],
             ),
           ),
         ],
